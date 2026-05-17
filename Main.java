@@ -16,10 +16,11 @@ public class Main {
         System.out.println("Please select what you want to do");
         System.out.println(" 1 : Add Employee");
         System.out.println(" 2 : View Employee");
-        System.out.println(" 3 : Search Employee");
-        System.out.println(" 4 : Update Employee");
-        System.out.println(" 5 : Delete Employee");
-        System.out.println(" 6 : Exit");
+        System.out.println(" 3 : Search Employee by id");
+        System.out.println(" 4 : Search Employee by name");
+        System.out.println(" 5 : Update Employee");
+        System.out.println(" 6 : Delete Employee");
+        System.out.println(" 7 : Exit");
         System.out.println("********************************************");
 
         int choice=sc.nextInt();
@@ -51,6 +52,13 @@ public class Main {
               break;
 
             case 4:
+              sc.nextLine();
+            System.out.println("Please enter name");
+            String searchbynamee=sc.nextLine();
+            service.searchbyname(searchbynamee);
+            break;
+
+            case 5:
               System.out.println("Please enter id");
               int whichid=sc.nextInt();
               sc.nextLine();
@@ -62,14 +70,15 @@ public class Main {
               int newage=sc.nextInt();
 
               service.updateemployee(whichid, newname, newage);
+              break;
 
 
-            case 5:System.out.println("Please enter id");
+            case 6:System.out.println("Please enter id");
               int deletebyidd=sc.nextInt();
               service.deleteemployee(deletebyidd);
               break;
 
-            case 6:System.out.println("Existing");
+            case 7:System.out.println("Existing");
              return;
         
             default:

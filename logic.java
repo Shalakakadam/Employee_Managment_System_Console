@@ -32,6 +32,22 @@ public class logic {
             System.out.println("Employee not found");
         }
 
+
+    public void searchbyname(String name){
+        boolean found=false;
+
+        for(Employee e: employee){
+            if (e.getname().equalsIgnoreCase(name)) {
+                e.display();
+                found=true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Employee not found");
+        }
+    }
+
     public void updateemployee(int id,String newname,int newage){
         for(Employee e:employee){
             if (e.getId()==id) {
